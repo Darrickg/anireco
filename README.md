@@ -43,7 +43,10 @@ A data mining project to build and evaluate an anime recommender system using us
 <!-- TODO: Dataset description -->
 
 ## Data Preprocessing and EDA
-<!-- TODO -->
+
+1. Follow instructions in the `Getting Started` section of the README.
+2. Upload `notebooks/02_EDA.ipynb` in the same Google Colab environment.
+3. Run the notebook from top to bottom. Descriptions for each section are embedded into the notebook.
 
 ## Data Mining Methods
 <!-- TODO -->
