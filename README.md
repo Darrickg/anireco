@@ -10,11 +10,11 @@ A data mining project to build and evaluate an anime recommender system using us
 
 ### Generating the raw (sampled) dataset
 
-1. Open `notebooks/01_load_dataset_initial.ipynb` in Google Colab (upload it or use GitHub's **Open in Colab** option).
+1. Open `notebooks/01_load_dataset_initial_revised.ipynb` in Google Colab (upload it or use GitHub's **Open in Colab** option).
 2. Select a runtime with enough available **disk space and RAM**.
 3. Run the notebook from top to bottom. Descriptions for each section are embedded into the notebook.
-4. After processing, the notebook creates an intermediate dataset called `myanimelist_5pct_merged.parquet`. This can be saved locally and used for future (separate) Colab runtimes, as an alternative to running this notebook each time to regenerate the dataset.
-    * **NOTE**: The exported dataset will be ~300MB.
+4. After processing, the notebook creates an intermediate dataset called `myanimelist_tv_user_sample_merged.parquet`. This can be saved locally and used for future (separate) Colab runtimes, as an alternative to running this notebook each time to regenerate the dataset.
+    * **NOTE**: The exported dataset will be ~80MB.
     * See notebook for instructions on saving the intermediate dataset locally.
 
 ### Loading a local copy of the dataset
