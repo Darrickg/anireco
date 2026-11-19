@@ -51,6 +51,13 @@ A data mining project to build and evaluate an anime recommender system using us
 ## Data Mining Methods
 <!-- TODO -->
 
+## PCA and t-SNE
+1. Run through a clustering method and save its output.
+2. Set the dataset path in pd.read_parquet("/content/dataset_name").
+3. Run all cells top to bottom.
+4. Set the PC constant in PCA(n_components=...) to at least the number the variance cell reports.
+5. Call plot_clusters(labels, "Name") with your cluster labels. Reference the example call as needed.
+
 ## Evaluation
 <!-- TODO: Evaluation method and results -->
 
