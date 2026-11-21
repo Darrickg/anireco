@@ -32,6 +32,16 @@ A data mining project to build and evaluate an anime recommender system using us
     merged_df = pd.read_parquet("/content/myanimelist_5pct_merged.parquet")
     ```
 
+### Data pipeline
+
+Run these notebooks in order, in the same Colab session (or upload the previous step's output file to `/content/`):
+
+| Step | Notebook | Reads | Writes |
+|---|---|---|---|
+| 1 | `notebooks/01_load_dataset_initial_revised.ipynb` | Kaggle `azathoth42/myanimelist` (via `kagglehub`) | `/content/processed/myanimelist_tv_user_sample_merged.parquet` |
+| 2 | `notebooks/03_preprocessing.ipynb` | `myanimelist_tv_user_sample_merged.parquet` (from `/content/processed/` or `/content/`) | `/content/processed/myanimelist_preprocessed.parquet` |
+| 3 | `notebooks/04_feature_selection.ipynb` | `myanimelist_preprocessed.parquet` | `myanimelist_selected.parquet` |
+
 ## Notes
 
 * This is a 5% sample of *rated* user-anime *interactions*, **not** a 5% sample of users or anime. Each row represents a rated user–anime interaction. Reproducibility depends on the same CSV row order, chunk size, seed, and library versions/behaviours.
