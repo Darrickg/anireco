@@ -49,7 +49,20 @@ A data mining project to build and evaluate an anime recommender system using us
 3. Run the notebook from top to bottom. Descriptions for each section are embedded into the notebook.
 
 ## Data Mining Methods
-<!-- TODO -->
+
+### Clustering input (shared by K-Means, DBSCAN and EM)
+
+All clustering notebooks cluster **users**, not individual ratings, and use the same table so their results can be compared:
+
+1. Run `notebooks/03_preprocessing.ipynb`, then `notebooks/05_user_profiles.ipynb`.
+2. Load `/content/processed/user_profiles.parquet`: one row per user (`username`) with 89 feature columns.
+3. Use the `genre_share__`, `liked_genre_share__`, `avg_` and `user_` columns as clustering features. `n_ratings` and `liked_rate` describe each user but are not clustering features.
+
+### EM clustering
+
+1. Run `notebooks/06_em_clustering.ipynb` after `05_user_profiles.ipynb`. The grid search takes about 7 minutes.
+2. The tuned model is the one with the highest silhouette score and is the one to compare with K-Means and DBSCAN. The model with the lowest BIC is reported alongside it.
+3. Outputs: `/content/processed/user_clusters_em.parquet` (clusters and confidence per user for both models) and `/content/processed/em_tuning_results.csv` (baseline and full grid).
 
 ## PCA and t-SNE
 1. Run through a clustering method and save its output.
