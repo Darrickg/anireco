@@ -34,10 +34,8 @@ A data mining project to build and evaluate an anime recommender system using us
 
 ## Notes
 
-* This is a 5% sample of *rated* user-anime *interactions*, **not** a 5% sample of users or anime. Each row represents a rated user–anime interaction. Reproducibility depends on the same CSV row order, chunk size, seed, and library versions/behaviours.
-
-* The dataset produced by `01_load_dataset_initial.ipynb` still requires multiple gigabytes of RAM. The notebook samples the interactions before joining and uses Parquet for disk storage, but the merged frame is still held in memory. If Colab runs out of memory, reduce the sample fraction (`SAMPLE_FRACTION`).  
-    **IMPORTANT**: Reducing the sample fraction will require regenerating the dataset with `01_load_dataset_initial.ipynb`. This newly-generated copy will be out-of-sync with your teammates' local copies.
+* The dataset produced by `01_load_dataset_initial_revised.ipynb` still requires multiple gigabytes of RAM. The notebook samples the interactions before joining and uses Parquet for disk storage, but the merged frame is still held in memory. If Colab runs out of memory, reduce the sample fraction (`SAMPLE_FRACTION`).  
+    **IMPORTANT**: Reducing the sample fraction will require regenerating the dataset with `01_load_dataset_initial_revised.ipynb`. This newly-generated copy will be out-of-sync with your teammates' local copies.
 
 ## Dataset
 <!-- TODO: Dataset description -->
