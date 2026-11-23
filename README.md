@@ -29,7 +29,7 @@ A data mining project to build and evaluate an anime recommender system using us
     ```
     replacing `{path_to_file/filename}` with the actual path and filename, for example
     ```
-    merged_df = pd.read_parquet("/content/myanimelist_5pct_merged.parquet")
+    merged_df = pd.read_parquet("/content/myanimelist_tv_user_sample_merged.parquet")
     ```
 
 ## Notes
