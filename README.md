@@ -50,7 +50,7 @@ A data mining project to build and evaluate an anime recommender system using us
 
 1. Follow the `Getting Started` steps, then run `notebooks/03_preprocessing.ipynb` in the same Google Colab environment. It produces `myanimelist_preprocessed.parquet`.
 2. Upload `notebooks/04_feature_selection.ipynb` to the same environment.
-3. Make sure `myanimelist_preprocessed.parquet` is in `/content/processed/` (it is already there if you ran 03 in the same session), or upload it.
+3. Make sure `myanimelist_preprocessed.parquet` is in `/content/`, or upload it.
 4. Run the notebook from top to bottom. Descriptions for each section are embedded in the notebook.
 5. Save `myanimelist_selected.parquet`.
 
