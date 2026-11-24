@@ -55,7 +55,17 @@ A data mining project to build and evaluate an anime recommender system using us
 5. Save "myanimelist_selected.parquet".
 
 ## Data Mining Methods
-<!-- TODO -->
+
+
+
+### K-Means Clustering
+
+1. Run `notebooks/06_kmeans_clustering.ipynb` after `05_user_profiles.ipynb`.
+2. The tuned model is the one with the highest silhouette score and is the one to compare with EM clustering and DBSCAN. The baseline model (using sci-kit learn defaults) is reported alongside it.
+3. Outputs: 
+    - `/content/processed/user_clusters_kmeans.parquet`: one row per user with their cluster label according to tuned and baseline model, along with the distance to the centroid of the tuned model.
+    - `/content/processed/kmeans_cluster_profiles.csv`: results of tuned K-means clustering; includes users, mean_ratings, mean_liked_rate, share_of_users, mean_centroid_distance, top_genres_by_lift for each of the two clusters.
+    - `/content/processed/kmeans_tuning results.csv`: contains hyperparameter tuning results; includes n_clusters, clusters_used, inertia, silhouette, calinski_harabasz, davies_bouldin, n_iter,largest_cluster_share, smallest_cluster_size, fit_seconds for all K from 2 to 20.
 
 ## PCA and t-SNE
 1. Run through a clustering method and save its output.
