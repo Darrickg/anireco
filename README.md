@@ -29,15 +29,25 @@ A data mining project to build and evaluate an anime recommender system using us
     ```
     replacing `{path_to_file/filename}` with the actual path and filename, for example
     ```
-    merged_df = pd.read_parquet("/content/myanimelist_5pct_merged.parquet")
+    merged_df = pd.read_parquet("/content/myanimelist_tv_user_sample_merged.parquet")
     ```
+
+### Data pipeline
+
+Run these notebooks in order, in the same Colab session (or upload the previous step's output file to `/content/`):
+
+| Step | Notebook | Reads | Writes |
+|---|---|---|---|
+| 1 | `notebooks/01_load_dataset_initial_revised.ipynb` | Kaggle `azathoth42/myanimelist` (via `kagglehub`) | `/content/processed/myanimelist_tv_user_sample_merged.parquet` |
+| 2 | `notebooks/03_preprocessing.ipynb` | `myanimelist_tv_user_sample_merged.parquet` (from `/content/processed/` or `/content/`) | `/content/processed/myanimelist_preprocessed.parquet` |
+| 3 | `notebooks/04_feature_selection.ipynb` | `myanimelist_preprocessed.parquet` | `myanimelist_selected.parquet` |
+| 4 | `notebooks/05_user_profiles.ipynb` | `myanimelist_selected.parquet` (from `/content/processed/` or `/content/`) | `/content/processed/user_profiles.parquet` |
+| 5 | `notebooks/06_em_clustering.ipynb` | `user_profiles.parquet` | `/content/processed/user_clusters_em.parquet`, `/content/processed/em_tuning_results.csv` |
 
 ## Notes
 
-* This is a 5% sample of *rated* user-anime *interactions*, **not** a 5% sample of users or anime. Each row represents a rated user–anime interaction. Reproducibility depends on the same CSV row order, chunk size, seed, and library versions/behaviours.
-
-* The dataset produced by `01_load_dataset_initial.ipynb` still requires multiple gigabytes of RAM. The notebook samples the interactions before joining and uses Parquet for disk storage, but the merged frame is still held in memory. If Colab runs out of memory, reduce the sample fraction (`SAMPLE_FRACTION`).  
-    **IMPORTANT**: Reducing the sample fraction will require regenerating the dataset with `01_load_dataset_initial.ipynb`. This newly-generated copy will be out-of-sync with your teammates' local copies.
+* The dataset produced by `01_load_dataset_initial_revised.ipynb` still requires multiple gigabytes of RAM. The notebook samples the interactions before joining and uses Parquet for disk storage, but the merged frame is still held in memory. If Colab runs out of memory, reduce the sample fraction (`SAMPLE_FRACTION`).  
+    **IMPORTANT**: Reducing the sample fraction will require regenerating the dataset with `01_load_dataset_initial_revised.ipynb`. This newly-generated copy will be out-of-sync with your teammates' local copies.
 
 ## Dataset
 <!-- TODO: Dataset description -->
@@ -45,8 +55,16 @@ A data mining project to build and evaluate an anime recommender system using us
 ## Data Preprocessing and EDA
 
 1. Follow instructions in the `Getting Started` section of the README.
-2. Upload `notebooks/02_EDA.ipynb` in the same Google Colab environment.
+2. Upload `notebooks/02_EDA_revised.ipynb` in the same Google Colab environment.
 3. Run the notebook from top to bottom. Descriptions for each section are embedded into the notebook.
+
+### Feature Selection
+
+1. Follow the `Getting Started` steps, then run `notebooks/03_preprocessing.ipynb` in the same Google Colab environment. It produces `myanimelist_preprocessed.parquet`.
+2. Upload `notebooks/04_feature_selection.ipynb` to the same environment.
+3. Make sure `myanimelist_preprocessed.parquet` is in `/content/`, or upload it.
+4. Run the notebook from top to bottom. Descriptions for each section are embedded in the notebook.
+5. Save `myanimelist_selected.parquet`.
 
 ## Data Mining Methods
 
@@ -54,13 +72,14 @@ A data mining project to build and evaluate an anime recommender system using us
 
 All clustering notebooks cluster **users**, not individual ratings, and use the same table so their results can be compared:
 
-1. Run `notebooks/03_preprocessing.ipynb`, then `notebooks/05_user_profiles.ipynb`.
+1. Run `notebooks/03_preprocessing.ipynb`, `notebooks/04_feature_selection.ipynb`, then `notebooks/05_user_profiles.ipynb`.
 2. Load `/content/processed/user_profiles.parquet`: one row per user (`username`) with 89 feature columns.
 3. Use the `genre_share__`, `liked_genre_share__`, `avg_` and `user_` columns as clustering features. `n_ratings` and `liked_rate` describe each user but are not clustering features.
+4. Fit the clustering algorithm on all of these features. Use PCA or t-SNE only to plot the clusters.
 
 ### EM clustering
 
-1. Run `notebooks/06_em_clustering.ipynb` after `05_user_profiles.ipynb`. The grid search takes about 7 minutes.
+1. Run `notebooks/06_em_clustering.ipynb` after `05_user_profiles.ipynb`. The grid search takes about 8 minutes.
 2. The tuned model is the one with the highest silhouette score and is the one to compare with K-Means and DBSCAN. The model with the lowest BIC is reported alongside it.
 3. Outputs: `/content/processed/user_clusters_em.parquet` (clusters and confidence per user for both models) and `/content/processed/em_tuning_results.csv` (baseline and full grid).
 
