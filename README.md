@@ -29,15 +29,23 @@ A data mining project to build and evaluate an anime recommender system using us
     ```
     replacing `{path_to_file/filename}` with the actual path and filename, for example
     ```
-    merged_df = pd.read_parquet("/content/myanimelist_5pct_merged.parquet")
+    merged_df = pd.read_parquet("/content/myanimelist_tv_user_sample_merged.parquet")
     ```
+
+### Data pipeline
+
+Run these notebooks in order, in the same Colab session (or upload the previous step's output file to `/content/`):
+
+| Step | Notebook | Reads | Writes |
+|---|---|---|---|
+| 1 | `notebooks/01_load_dataset_initial_revised.ipynb` | Kaggle `azathoth42/myanimelist` (via `kagglehub`) | `/content/processed/myanimelist_tv_user_sample_merged.parquet` |
+| 2 | `notebooks/03_preprocessing.ipynb` | `myanimelist_tv_user_sample_merged.parquet` (from `/content/processed/` or `/content/`) | `/content/processed/myanimelist_preprocessed.parquet` |
+| 3 | `notebooks/04_feature_selection.ipynb` | `myanimelist_preprocessed.parquet` | `myanimelist_selected.parquet` |
 
 ## Notes
 
-* This is a 5% sample of *rated* user-anime *interactions*, **not** a 5% sample of users or anime. Each row represents a rated user–anime interaction. Reproducibility depends on the same CSV row order, chunk size, seed, and library versions/behaviours.
-
-* The dataset produced by `01_load_dataset_initial.ipynb` still requires multiple gigabytes of RAM. The notebook samples the interactions before joining and uses Parquet for disk storage, but the merged frame is still held in memory. If Colab runs out of memory, reduce the sample fraction (`SAMPLE_FRACTION`).  
-    **IMPORTANT**: Reducing the sample fraction will require regenerating the dataset with `01_load_dataset_initial.ipynb`. This newly-generated copy will be out-of-sync with your teammates' local copies.
+* The dataset produced by `01_load_dataset_initial_revised.ipynb` still requires multiple gigabytes of RAM. The notebook samples the interactions before joining and uses Parquet for disk storage, but the merged frame is still held in memory. If Colab runs out of memory, reduce the sample fraction (`SAMPLE_FRACTION`).  
+    **IMPORTANT**: Reducing the sample fraction will require regenerating the dataset with `01_load_dataset_initial_revised.ipynb`. This newly-generated copy will be out-of-sync with your teammates' local copies.
 
 ## Dataset
 <!-- TODO: Dataset description -->
@@ -45,8 +53,16 @@ A data mining project to build and evaluate an anime recommender system using us
 ## Data Preprocessing and EDA
 
 1. Follow instructions in the `Getting Started` section of the README.
-2. Upload `notebooks/02_EDA.ipynb` in the same Google Colab environment.
+2. Upload `notebooks/02_EDA_revised.ipynb` in the same Google Colab environment.
 3. Run the notebook from top to bottom. Descriptions for each section are embedded into the notebook.
+
+### Feature Selection
+
+1. Follow the `Getting Started` steps, then run `notebooks/03_preprocessing.ipynb` in the same Google Colab environment. It produces `myanimelist_preprocessed.parquet`.
+2. Upload `notebooks/04_feature_selection.ipynb` to the same environment.
+3. Make sure `myanimelist_preprocessed.parquet` is in `/content/`, or upload it.
+4. Run the notebook from top to bottom. Descriptions for each section are embedded in the notebook.
+5. Save `myanimelist_selected.parquet`.
 
 ## Data Mining Methods
 
