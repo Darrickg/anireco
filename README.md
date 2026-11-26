@@ -32,6 +32,16 @@ A data mining project to build and evaluate an anime recommender system using us
     merged_df = pd.read_parquet("/content/myanimelist_tv_user_sample_merged.parquet")
     ```
 
+### Data pipeline
+
+Run these notebooks in order, in the same Colab session (or upload the previous step's output file to `/content/`):
+
+| Step | Notebook | Reads | Writes |
+|---|---|---|---|
+| 1 | `notebooks/01_load_dataset_initial_revised.ipynb` | Kaggle `azathoth42/myanimelist` (via `kagglehub`) | `/content/processed/myanimelist_tv_user_sample_merged.parquet` |
+| 2 | `notebooks/03_preprocessing.ipynb` | `myanimelist_tv_user_sample_merged.parquet` (from `/content/processed/` or `/content/`) | `/content/processed/myanimelist_preprocessed.parquet` |
+| 3 | `notebooks/04_feature_selection.ipynb` | `myanimelist_preprocessed.parquet` | `myanimelist_selected.parquet` |
+
 ## Notes
 
 * The dataset produced by `01_load_dataset_initial_revised.ipynb` still requires multiple gigabytes of RAM. The notebook samples the interactions before joining and uses Parquet for disk storage, but the merged frame is still held in memory. If Colab runs out of memory, reduce the sample fraction (`SAMPLE_FRACTION`).  
