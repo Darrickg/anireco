@@ -43,6 +43,7 @@ Run these notebooks in order, in the same Colab session (or upload the previous 
 | 3 | `notebooks/04_feature_selection.ipynb` | `myanimelist_preprocessed.parquet` | `myanimelist_selected.parquet` |
 | 4 | `notebooks/05_user_profiles.ipynb` | `myanimelist_selected.parquet` (from `/content/processed/` or `/content/`) | `/content/processed/user_profiles.parquet` |
 | 5 | `notebooks/06_em_clustering.ipynb` | `user_profiles.parquet` | `/content/processed/user_clusters_em.parquet`, `/content/processed/em_tuning_results.csv` |
+| 6 | `notebooks/07_outliers_lof.ipynb` | `user_profiles.parquet` | `/content/processed/user_outliers_lof.parquet`, `/content/processed/lof_tuning_results.csv` |
 
 ## Notes
 
@@ -82,6 +83,13 @@ All clustering notebooks cluster **users**, not individual ratings, and use the 
 1. Run `notebooks/06_em_clustering.ipynb` after `05_user_profiles.ipynb`. The grid search takes about 8 minutes.
 2. The tuned model is the one with the highest silhouette score and is the one to compare with K-Means and DBSCAN. The model with the lowest BIC is reported alongside it.
 3. Outputs: `/content/processed/user_clusters_em.parquet` (clusters and confidence per user for both models) and `/content/processed/em_tuning_results.csv` (baseline and full grid).
+
+### Outlier detection: Local Outlier Factor (LOF)
+
+1. Run `notebooks/07_outliers_lof.ipynb` after `05_user_profiles.ipynb` (or upload `user_profiles.parquet` to `/content/`). It takes about 1 minute.
+2. LOF is fit on the same 89 standardized user features as the clustering notebooks. PCA is only used to plot the outliers.
+3. The tuned `n_neighbors` is the one whose outliers agree most with two reference detectors (lowest EM log-likelihood and Isolation Forest). The baseline uses scikit-learn's defaults.
+4. Outputs: `/content/processed/user_outliers_lof.parquet` (`username`, `lof_outlier`, `lof_score`) and `/content/processed/lof_tuning_results.csv` (baseline and `n_neighbors` grid).
 
 ## PCA and t-SNE
 1. Run through a clustering method and save its output.
