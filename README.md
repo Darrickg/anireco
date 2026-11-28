@@ -83,6 +83,12 @@ All clustering notebooks cluster **users**, not individual ratings, and use the 
 2. The tuned model is the one with the highest silhouette score and is the one to compare with K-Means and DBSCAN. The model with the lowest BIC is reported alongside it.
 3. Outputs: `/content/processed/user_clusters_em.parquet` (clusters and confidence per user for both models) and `/content/processed/em_tuning_results.csv` (baseline and full grid).
 
+## DBSCAN Clustering
+1. Follow instructions from `Getting Started` to `Feature Selection`.
+2. Upload `notebooks/06_dbscan.ipynb` in the same Google Colab environment or upload `user_profiles.parquet` from `notebooks/05_user_profiles.ipynb` to `/content/`.
+3. Run the notebook from top to bottom. Descriptions for each section are embedded into the notebook.
+4. Save `user_clusters_dbscan.parquet` and `dbscan_tuning_results` if needed.
+
 ## PCA and t-SNE
 1. Run through a clustering method and save its output.
 2. Set the dataset path in pd.read_parquet("/content/dataset_name").
