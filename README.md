@@ -59,7 +59,7 @@ A data mining project to build and evaluate an anime recommender system using us
 
 ## DBSCAN Clustering
 1. Follow instructions from `Getting Started` to `Feature Selection`.
-2. Upload `notebooks/06_dbscan.ipynb` in the same Google Colab environment or upload `user_profiles.parquet` to `/content/`
+2. Upload `notebooks/06_dbscan.ipynb` in the same Google Colab environment or upload `user_profiles.parquet` from `notebooks/05_user_profiles.ipynb` to `/content/`.
 3. Run the notebook from top to bottom. Descriptions for each section are embedded into the notebook.
 4. Save `user_clusters_dbscan.parquet` and `dbscan_tuning_results` if needed.
 
