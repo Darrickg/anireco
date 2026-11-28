@@ -87,7 +87,7 @@ All clustering notebooks cluster **users**, not individual ratings, and use the 
 1. Follow instructions from `Getting Started` to `Feature Selection`.
 2. Upload `notebooks/06_dbscan.ipynb` in the same Google Colab environment or upload `user_profiles.parquet` from `notebooks/05_user_profiles.ipynb` to `/content/`.
 3. Run the notebook from top to bottom. Descriptions for each section are embedded into the notebook.
-4. Save `user_clusters_dbscan.parquet` and `dbscan_tuning_results` if needed.
+4. Save `user_clusters_dbscan.parquet` and `dbscan_tuning_results.csv` if needed.
 
 ## PCA and t-SNE
 1. Run through a clustering method and save its output.
@@ -95,6 +95,14 @@ All clustering notebooks cluster **users**, not individual ratings, and use the 
 3. Run all cells top to bottom.
 4. Set the PC constant in PCA(n_components=...) to at least the number the variance cell reports.
 5. Call plot_clusters(labels, "Name") with your cluster labels. Reference the example call as needed.
+
+### Isolation Forest Outlier Detection
+1. Follow instructions from `Getting Started` to `Feature Selection`.
+2. Optionally follow DBSCAN Clustering instructions to run `notebooks/06_dbscan.ipynb`
+3. Run `05_user_profiles.ipynb` so `user_profiles.parquet` exists in `/content/` or `/content/processed/`. Optionally run `06_dbscan.ipynb` too; without it the DBSCAN comparison is skipped.
+4. Run `07_isolation_forest_outliers.ipynb` top to bottom in Colab.
+5. Save `user_outliers_isolation_forest.parquet` and `isolation_forest_summary.csv` is needed.
+6. Check that `user_outliers_isolation_forest.parquet` has 5,000 rows and that about 250 users have `if_is_outlier == True`.
 
 ## Evaluation
 <!-- TODO: Evaluation method and results -->
