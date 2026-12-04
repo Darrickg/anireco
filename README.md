@@ -106,7 +106,7 @@ All clustering notebooks cluster **users**, not individual ratings, and use the 
 
 1. Run `notebooks/07_outliers_lof.ipynb` after `05_user_profiles.ipynb` (or upload `user_profiles.parquet` to `/content/`). It takes about 1 minute.
 2. LOF is fit on the same 89 standardized user features as the clustering notebooks. PCA is only used to plot the outliers.
-3. The tuned `n_neighbors` is the one whose outliers agree most with two reference detectors (lowest EM log-likelihood and Isolation Forest). The baseline uses scikit-learn's defaults.
+3. The tuned `n_neighbors` is the one whose outliers agree most with two reference detectors (lowest EM log-likelihood and Isolation Forest); ties go to the smallest value. `contamination` is set to 2% and checked against the spread of the LOF scores. The baseline uses scikit-learn's defaults.
 4. Outputs: `/content/processed/user_outliers_lof.parquet` (`username`, `lof_outlier`, `lof_score`) and `/content/processed/lof_tuning_results.csv` (baseline and `n_neighbors` grid).
 
 ## PCA and t-SNE
