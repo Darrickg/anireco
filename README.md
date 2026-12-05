@@ -43,6 +43,7 @@ Run these notebooks in order, in the same Colab session (or upload the previous 
 | 3 | `notebooks/04_feature_selection.ipynb` | `myanimelist_preprocessed.parquet` | `myanimelist_selected.parquet` |
 | 4 | `notebooks/05_user_profiles.ipynb` | `myanimelist_selected.parquet` (from `/content/processed/` or `/content/`) | `/content/processed/user_profiles.parquet` |
 | 5 | `notebooks/06_em_clustering.ipynb` | `user_profiles.parquet` | `/content/processed/user_clusters_em.parquet`, `/content/processed/em_tuning_results.csv` |
+| 6 | `notebooks/07_ocsvm_outlier_detection.ipynb` | `user_profiles.parquet` | `/content/processed/user_outliers_ocsvm.parquet`, `/content/processed/ocsvm_tuning_results.csv`, `/content/processed/ocsvm_model_comparison.csv` |
 
 ## Notes
 
