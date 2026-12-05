@@ -97,12 +97,10 @@ All clustering notebooks cluster **users**, not individual ratings, and use the 
 5. Call plot_clusters(labels, "Name") with your cluster labels. Reference the example call as needed.
 
 ### Isolation Forest Outlier Detection
-1. Follow instructions from `Getting Started` to `Feature Selection`.
-2. Optionally follow DBSCAN Clustering instructions to run `notebooks/06_dbscan.ipynb`
-3. Run `05_user_profiles.ipynb` so `user_profiles.parquet` exists in `/content/` or `/content/processed/`. Optionally run `06_dbscan.ipynb` too; without it the DBSCAN comparison is skipped.
-4. Run `07_isolation_forest_outliers.ipynb` top to bottom in Colab.
-5. Save `user_outliers_isolation_forest.parquet` and `isolation_forest_summary.csv` is needed.
-6. Check that `user_outliers_isolation_forest.parquet` has 5,000 rows and that about 250 users have `if_is_outlier == True`.
+1. Follow instructions from `Getting Started` to `DBSCAN Clustering`.
+2. Upload `notebooks/06_dbscan.ipynb` and `05_user_profiles.ipynb`, or follow step 1 in the same Colab environment.
+4. Run `07_isolation_forest_outliers.ipynb` top to bottom.
+5. Save `user_outliers_isolation_forest.parquet` and csv files as needed.
 
 ## Evaluation
 <!-- TODO: Evaluation method and results -->
