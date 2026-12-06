@@ -88,7 +88,7 @@ All clustering notebooks cluster **users**, not individual ratings, and use the 
 1. Follow instructions from `Getting Started` to `Feature Selection`.
 2. Upload `notebooks/06_dbscan.ipynb` in the same Google Colab environment or upload `user_profiles.parquet` from `notebooks/05_user_profiles.ipynb` to `/content/`.
 3. Run the notebook from top to bottom. Descriptions for each section are embedded into the notebook.
-4. Save `user_clusters_dbscan.parquet` and `dbscan_tuning_results` if needed.
+4. Save `user_clusters_dbscan.parquet` and `dbscan_tuning_results.csv` if needed.
 
 
 ### K-Means Clustering
@@ -107,6 +107,12 @@ All clustering notebooks cluster **users**, not individual ratings, and use the 
 3. Run all cells top to bottom.
 4. Set the PC constant in PCA(n_components=...) to at least the number the variance cell reports.
 5. Call plot_clusters(labels, "Name") with your cluster labels. Reference the example call as needed.
+
+### Isolation Forest Outlier Detection
+1. Follow instructions from `Getting Started` to `DBSCAN Clustering`.
+2. Upload `notebooks/06_dbscan.ipynb` and `05_user_profiles.ipynb`, or follow step 1 in the same Colab environment.
+4. Run `07_isolation_forest_outliers.ipynb` top to bottom.
+5. Save `user_outliers_isolation_forest.parquet` and csv files as needed.
 
 ## Evaluation
 <!-- TODO: Evaluation method and results -->
