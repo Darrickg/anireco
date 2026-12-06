@@ -109,7 +109,8 @@ All clustering notebooks cluster **users**, not individual ratings, and use the 
 1. Run `notebooks/07_outliers_lof.ipynb` after `05_user_profiles.ipynb` (or upload `user_profiles.parquet` to `/content/`). It takes about 1 minute.
 2. LOF is fit on the same 89 standardized user features as the clustering notebooks. PCA is only used to plot the outliers.
 3. The tuned `n_neighbors` is the one whose outliers agree most with two reference detectors (lowest EM log-likelihood and Isolation Forest); ties go to the smallest value. `contamination` is set to 2% and checked against the spread of the LOF scores. The baseline uses scikit-learn's defaults.
-4. Outputs: `/content/processed/user_outliers_lof.parquet` (`username`, `lof_outlier`, `lof_score`) and `/content/processed/lof_tuning_results.csv` (baseline and `n_neighbors` grid).
+4. The outliers are kept: they are light users with niche tastes, hold 0.5% of the ratings, and removing them does not clearly improve the EM clustering.
+5. Outputs: `/content/processed/user_outliers_lof.parquet` (`username`, `lof_outlier`, `lof_score`) and `/content/processed/lof_tuning_results.csv` (baseline and `n_neighbors` grid).
 
 ### Outlier Detection: One-Class Support Vector Machine
 1. If it's your first time running `07_ocsvm_outlier_detection.ipynb`, upload and run `05_user_profiles.ipynb` in Colab; it will output `user_profiles.parquet`, which will serve as the input for `07_ocsvm_outlier_detection.ipynb`. You may want to download a local copy of `user_profiles.parquet` for future use.
