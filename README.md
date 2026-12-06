@@ -43,6 +43,9 @@ Run these notebooks in order, in the same Colab session (or upload the previous 
 | 3 | `notebooks/04_feature_selection.ipynb` | `myanimelist_preprocessed.parquet` | `myanimelist_selected.parquet` |
 | 4 | `notebooks/05_user_profiles.ipynb` | `myanimelist_selected.parquet` (from `/content/processed/` or `/content/`) | `/content/processed/user_profiles.parquet` |
 | 5 | `notebooks/06_em_clustering.ipynb` | `user_profiles.parquet` | `/content/processed/user_clusters_em.parquet`, `/content/processed/em_tuning_results.csv` |
+| 5 | `notebooks/06_kmeans_clustering.ipynb` | `user_profiles.parquet` | `/content/processed/user_clusters_kmeans.parquet`, `/content/processed/kmeans_tuning_results.csv`, `/content/processed/kmeans_cluster_profiles.csv` |
+| 6 | `notebooks/07_ocsvm_outlier_detection.ipynb` | `user_profiles.parquet` | `/content/processed/user_outliers_ocsvm.parquet`, `/content/processed/ocsvm_tuning_results.csv`, `/content/processed/ocsvm_model_comparison.csv` |
+| 6 | `notebooks/07_outliers_lof.ipynb` | `user_profiles.parquet` | `/content/processed/user_outliers_lof.parquet`, `/content/processed/lof_tuning_results.csv` |
 | 7 | `notebooks/08_classification_feature_selection.ipynb` | `myanimelist_selected.parquet` (from `/content/processed/` or `/content/`) | `/content/processed/classification_data.parquet`, `/content/processed/selected_features.csv`, `/content/processed/feature_selection_results.csv` |
 
 ## Notes
@@ -97,7 +100,7 @@ All clustering notebooks cluster **users**, not individual ratings, and use the 
 1. Follow instructions from `Getting Started` to `Feature Selection`.
 2. Upload `notebooks/06_dbscan.ipynb` in the same Google Colab environment or upload `user_profiles.parquet` from `notebooks/05_user_profiles.ipynb` to `/content/`.
 3. Run the notebook from top to bottom. Descriptions for each section are embedded into the notebook.
-4. Save `user_clusters_dbscan.parquet` and `dbscan_tuning_results` if needed.
+4. Save `user_clusters_dbscan.parquet` and `dbscan_tuning_results.csv` if needed.
 
 
 ### K-Means Clustering
@@ -110,12 +113,35 @@ All clustering notebooks cluster **users**, not individual ratings, and use the 
     - `/content/processed/kmeans_cluster_profiles.csv`: results of tuned K-means clustering; includes users, mean_ratings, mean_liked_rate, share_of_users, mean_centroid_distance, top_genres_by_lift for each of the two clusters.
     - `/content/processed/kmeans_tuning results.csv`: contains hyperparameter tuning results; includes n_clusters, clusters_used, inertia, silhouette, calinski_harabasz, davies_bouldin, n_iter,largest_cluster_share, smallest_cluster_size, fit_seconds for all K from 2 to 20.
 
+### Outlier detection: Local Outlier Factor (LOF)
+
+1. Run `notebooks/07_outliers_lof.ipynb` after `05_user_profiles.ipynb` (or upload `user_profiles.parquet` to `/content/`). It takes about 1 minute.
+2. LOF is fit on the same 89 standardized user features as the clustering notebooks. PCA is only used to plot the outliers.
+3. The tuned `n_neighbors` is the one whose outliers agree most with two reference detectors (lowest EM log-likelihood and Isolation Forest); ties go to the smallest value. `contamination` is set to 2% and checked against the spread of the LOF scores. The baseline uses scikit-learn's defaults.
+4. The outliers are kept: they are light users with niche tastes, hold 0.5% of the ratings, and removing them does not clearly improve the EM clustering.
+5. Outputs: `/content/processed/user_outliers_lof.parquet` (`username`, `lof_outlier`, `lof_score`) and `/content/processed/lof_tuning_results.csv` (baseline and `n_neighbors` grid).
+
+### Outlier Detection: One-Class Support Vector Machine
+1. If it's your first time running `07_ocsvm_outlier_detection.ipynb`, upload and run `05_user_profiles.ipynb` in Colab; it will output `user_profiles.parquet`, which will serve as the input for `07_ocsvm_outlier_detection.ipynb`. You may want to download a local copy of `user_profiles.parquet` for future use.
+2. Upload and run `07_ocsvm_outlier_detection.ipynb` in Colab; ensure you have run step 1 within the same colab session, or `user_profiles.parquet` has been uploaded from a previous run of `05_user_profiles.ipynb`.
+3. The tuned model is the one with that maximizes the margin (i.e., the difference between the greatest inlier score (<0) and least outlier score (>0), normalized using the standard deviation of all scores). The baseline model (using sci-kit learn defaults) is reported alongside it.
+4. Outputs: 
+    - `/content/processed/user_outliers_ocsvm.parquet`: one row per user with their predicted outlier labels and outlier score using baseline and tuned models.
+    - `/content/processed/ocsvm_tuning_results.csv`: a table containing results of the grid search (i.e., hyperparameter tuning results)
+    - `/content/processed/ocsvm_model_comparison.csv`: a table containing a comparison of the baseline vs tuned models.
+
 ## PCA and t-SNE
 1. Run through a clustering method and save its output.
 2. Set the dataset path in pd.read_parquet("/content/dataset_name").
 3. Run all cells top to bottom.
 4. Set the PC constant in PCA(n_components=...) to at least the number the variance cell reports.
 5. Call plot_clusters(labels, "Name") with your cluster labels. Reference the example call as needed.
+
+### Isolation Forest Outlier Detection
+1. Follow instructions from `Getting Started` to `DBSCAN Clustering`.
+2. Upload `notebooks/06_dbscan.ipynb` and `05_user_profiles.ipynb`, or follow step 1 in the same Colab environment.
+4. Run `07_isolation_forest_outliers.ipynb` top to bottom.
+5. Save `user_outliers_isolation_forest.parquet` and csv files as needed.
 
 ## Evaluation
 <!-- TODO: Evaluation method and results -->
