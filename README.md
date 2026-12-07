@@ -133,7 +133,7 @@ All clustering notebooks cluster **users**, not individual ratings, and use the 
     - `/content/processed/ocsvm_model_comparison.csv`: a table containing a comparison of the baseline vs tuned models.
 
 
-### Classification: Logisic Regression
+### Classification: Logistic Regression
 1. Run `notebooks/09_logistic_regression_classifier.ipynb` after `08_classification_feature_selection.ipynb` (or upload `classification_data.parquet` and `selected_features.csv` to `/content/`).
 2. See markdown cells in the notebook for more info on each step.
 3. Outputs: 
