@@ -46,6 +46,7 @@ Run these notebooks in order, in the same Colab session (or upload the previous 
 | 5 | `notebooks/06_kmeans_clustering.ipynb` | `user_profiles.parquet` | `/content/processed/user_clusters_kmeans.parquet`, `/content/processed/kmeans_tuning_results.csv`, `/content/processed/kmeans_cluster_profiles.csv` |
 | 6 | `notebooks/07_ocsvm_outlier_detection.ipynb` | `user_profiles.parquet` | `/content/processed/user_outliers_ocsvm.parquet`, `/content/processed/ocsvm_tuning_results.csv`, `/content/processed/ocsvm_model_comparison.csv` |
 | 6 | `notebooks/07_outliers_lof.ipynb` | `user_profiles.parquet` | `/content/processed/user_outliers_lof.parquet`, `/content/processed/lof_tuning_results.csv` |
+| 7 | `notebooks/08_classification_feature_selection.ipynb` | `myanimelist_selected.parquet` (from `/content/processed/` or `/content/`) | `/content/processed/classification_data.parquet`, `/content/processed/selected_features.csv`, `/content/processed/feature_selection_results.csv` |
 
 ## Notes
 
@@ -68,6 +69,14 @@ Run these notebooks in order, in the same Colab session (or upload the previous 
 3. Make sure `myanimelist_preprocessed.parquet` is in `/content/`, or upload it.
 4. Run the notebook from top to bottom. Descriptions for each section are embedded in the notebook.
 5. Save `myanimelist_selected.parquet`.
+
+### Feature selection for classification
+
+1. Run `notebooks/08_classification_feature_selection.ipynb` after `04_feature_selection.ipynb` (or upload `myanimelist_selected.parquet` to `/content/`). It takes about 6 minutes. Use a `myanimelist_selected.parquet` made from the current `03_preprocessing.ipynb`; an older file has a `data_split` text column, which is skipped with a message.
+2. It defines the input features and the target (`target_liked`), excludes the columns that leak the target, and splits the ratings 60/20/20 into training, validation and test sets, stratified by the target, with 5 stratified folds on the training set.
+3. Mutual information, Lasso (L1 logistic regression) and RFE are fit on training rows only, and the number of features for each is chosen with 5-fold stratified cross-validation. Reference models are then compared with and without feature selection on the validation set, and the chosen features are checked for how much each one matters (validation ROC AUC alone and when left out).
+4. Outputs: `/content/processed/classification_data.parquet` (features, `target_liked`, `split` and `cv_fold` per rating), `/content/processed/selected_features.csv` (scores from each method; the `chosen` column is the set to use for "with feature selection") and `/content/processed/feature_selection_results.csv`.
+5. Classifiers should load `classification_data.parquet`, train on `split == 'train'` (with `cv_fold` for 5-fold cross-validation), tune on `split == 'validation'` and report final scores on `split == 'test'`.
 
 ## Data Mining Methods
 
