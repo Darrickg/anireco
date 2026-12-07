@@ -47,6 +47,8 @@ Run these notebooks in order, in the same Colab session (or upload the previous 
 | 6 | `notebooks/07_ocsvm_outlier_detection.ipynb` | `user_profiles.parquet` | `/content/processed/user_outliers_ocsvm.parquet`, `/content/processed/ocsvm_tuning_results.csv`, `/content/processed/ocsvm_model_comparison.csv` |
 | 6 | `notebooks/07_outliers_lof.ipynb` | `user_profiles.parquet` | `/content/processed/user_outliers_lof.parquet`, `/content/processed/lof_tuning_results.csv` |
 | 7 | `notebooks/08_classification_feature_selection.ipynb` | `myanimelist_selected.parquet` (from `/content/processed/` or `/content/`) | `/content/processed/classification_data.parquet`, `/content/processed/selected_features.csv`, `/content/processed/feature_selection_results.csv` |
+| 8 | `notebooks/09_logistic_regression_classifier.ipynb` | `classification_data.parquet`, `selected_features.csv` (from `/content/processed/` or `/content/`) | `/content/processed/lr_tuning_results.csv`, `/content/processed/lr_validation_results.csv`, `/content/processed/lr_cv_summary.csv`, `/content/processed/lr_test_results.csv` |
+
 
 ## Notes
 
@@ -129,6 +131,16 @@ All clustering notebooks cluster **users**, not individual ratings, and use the 
     - `/content/processed/user_outliers_ocsvm.parquet`: one row per user with their predicted outlier labels and outlier score using baseline and tuned models.
     - `/content/processed/ocsvm_tuning_results.csv`: a table containing results of the grid search (i.e., hyperparameter tuning results)
     - `/content/processed/ocsvm_model_comparison.csv`: a table containing a comparison of the baseline vs tuned models.
+
+
+### Classification: Logistic Regression
+1. Run `notebooks/09_logistic_regression_classifier.ipynb` after `08_classification_feature_selection.ipynb` (or upload `classification_data.parquet` and `selected_features.csv` to `/content/`).
+2. See markdown cells in the notebook for more info on each step.
+3. Outputs: 
+    - `lr_tuning_results.csv`: tested hyperparameter configurations 
+    - `lr_validation_results.csv`: model performance comparison on validation set
+    - `lr_cv_summary.csv`: mean and standard deviation of evaluation metrics on 5-fold cross validation
+    - `lr_test_results.csv`: model performance comparison on test set
 
 ## PCA and t-SNE
 1. Run through a clustering method and save its output.
