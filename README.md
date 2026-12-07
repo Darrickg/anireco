@@ -145,9 +145,9 @@ All clustering notebooks cluster **users**, not individual ratings, and use the 
 
 1. Run `notebooks/09_knn_classifier.ipynb` after `08_classification_feature_selection.ipynb` (or upload `classification_data.parquet` and `selected_features.csv` to `/content/`). It takes about 6 minutes on a 12-core machine and several times longer on Colab's free tier.
 2. It uses the shared splits and folds from notebook 08: all 281 candidate features (without feature selection) and the `chosen` features (with feature selection). The features are not standardized again, since notebook 03 already standardized the numeric columns.
-3. KNN stores every training row and compares each prediction with them, so models are fit on a fixed-seed 50,000-row training sample (and one model with the selected features on the full training set). The baseline uses scikit-learn's defaults.
+3. KNN stores every training row and compares each prediction with them, so models are fit on a fixed-seed 50,000-row training sample (and one model with the selected features on the full training set). The other classifiers train on all 438,003 training rows, so the full-training-set model is the fairest one to compare with them. The baseline uses scikit-learn's defaults.
 4. Tuning: grid search over `n_neighbors`, `weights` and `p` (Manhattan or Euclidean) with 5-fold cross-validation on the shared `cv_fold` values, scored by ROC AUC. `algorithm` and `leaf_size` are compared by fit and prediction time.
-5. The tuned models are scored once on the shared test set (accuracy, precision, recall, F1, ROC AUC, confusion matrix, ROC curve, fit and prediction time), and prediction time and memory are measured for growing training samples.
+5. The baseline and tuned models are scored once on the shared test set (accuracy, precision, recall, F1, ROC AUC, confusion matrix, ROC curve, fit and prediction time), and prediction time and memory are measured for growing training samples.
 6. Outputs: `/content/processed/knn_results.csv` (validation and test scores and times), `/content/processed/knn_tuning_results.csv` (grid with mean and standard deviation over folds), `/content/processed/knn_timing_results.csv` and `/content/processed/knn_test_predictions.parquet` (test probabilities per model, for comparing classifiers).
 
 ## PCA and t-SNE
