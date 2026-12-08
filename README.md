@@ -58,6 +58,8 @@ Run these notebooks in order, in the same Colab session (or upload the previous 
 * The dataset produced by `01_load_dataset_initial_revised.ipynb` still requires multiple gigabytes of RAM. The notebook samples the interactions before joining and uses Parquet for disk storage, but the merged frame is still held in memory. If Colab runs out of memory, reduce the sample fraction (`SAMPLE_FRACTION`).  
     **IMPORTANT**: Reducing the sample fraction will require regenerating the dataset with `01_load_dataset_initial_revised.ipynb`. This newly-generated copy will be out-of-sync with your teammates' local copies.
 
+Rather than following the below instructions for running each notebook separately, the entire pipeline can be run top to bottom with `anime_recommender.ipynb`. However, this will take upwards of 2 hours due to various hyperparameter tuning grid and random search implementations. 
+
 ## Dataset
 Source: Račinský's (2018) MyAnimeList dataset on Kaggle (last updated 2018), which combines user profiles, user watch lists and scores, along with anime metadata. The full user-anime file has about 80 million ratings which we sample in `01_load_dataset_initial_revised.ipynb` to keep TV anime. 
 
