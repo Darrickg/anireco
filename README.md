@@ -163,6 +163,13 @@ All clustering notebooks cluster **users**, not individual ratings, and use the 
 4. Run `07_isolation_forest_outliers.ipynb` top to bottom.
 5. Save `user_outliers_isolation_forest.parquet` and csv files as needed.
 
+### Classification: Multilayer Perceptron
+1. Follow instructions from `Getting Started` to `Isolation Forest Outlier Detection`.
+2. Run `09_classification_feature_selection.ipynb` and save `classification_data.parquet` and `selected_features.csv`.
+3. Upload both files to `/content`, along with `user_outliers_isolation_forest.parquet` if you want the with/without flagged users comparison, or follow step 2 in the same Colab environment.
+4. Run `09_multilayer_perceptron_classification.ipynb` top to bottom.
+5. Save `MLP.parquet`, `MLP.csv` and `mlp_tuning_results.csv` from `/content/processed` as needed.
+
 ## Evaluation
 <!-- TODO: Evaluation method and results -->
 
