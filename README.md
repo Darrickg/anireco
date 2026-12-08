@@ -43,6 +43,12 @@ Run these notebooks in order, in the same Colab session (or upload the previous 
 | 3 | `notebooks/04_feature_selection.ipynb` | `myanimelist_preprocessed.parquet` | `myanimelist_selected.parquet` |
 | 4 | `notebooks/05_user_profiles.ipynb` | `myanimelist_selected.parquet` (from `/content/processed/` or `/content/`) | `/content/processed/user_profiles.parquet` |
 | 5 | `notebooks/06_em_clustering.ipynb` | `user_profiles.parquet` | `/content/processed/user_clusters_em.parquet`, `/content/processed/em_tuning_results.csv` |
+| 5 | `notebooks/06_kmeans_clustering.ipynb` | `user_profiles.parquet` | `/content/processed/user_clusters_kmeans.parquet`, `/content/processed/kmeans_tuning_results.csv`, `/content/processed/kmeans_cluster_profiles.csv` |
+| 6 | `notebooks/07_ocsvm_outlier_detection.ipynb` | `user_profiles.parquet` | `/content/processed/user_outliers_ocsvm.parquet`, `/content/processed/ocsvm_tuning_results.csv`, `/content/processed/ocsvm_model_comparison.csv` |
+| 6 | `notebooks/07_outliers_lof.ipynb` | `user_profiles.parquet` | `/content/processed/user_outliers_lof.parquet`, `/content/processed/lof_tuning_results.csv` |
+| 7 | `notebooks/08_classification_feature_selection.ipynb` | `myanimelist_selected.parquet` (from `/content/processed/` or `/content/`) | `/content/processed/classification_data.parquet`, `/content/processed/selected_features.csv`, `/content/processed/feature_selection_results.csv` |
+| 8 | `notebooks/09_logistic_regression_classifier.ipynb` | `classification_data.parquet`, `selected_features.csv` (from `/content/processed/` or `/content/`) | `/content/processed/lr_tuning_results.csv`, `/content/processed/lr_validation_results.csv`, `/content/processed/lr_cv_summary.csv`, `/content/processed/lr_test_results.csv` |
+| 8 | `notebooks/09_knn_classifier.ipynb` | `classification_data.parquet`, `selected_features.csv` | `/content/processed/knn_results.csv`, `/content/processed/knn_tuning_results.csv`, `/content/processed/knn_timing_results.csv`, `/content/processed/knn_test_predictions.parquet` |
 
 ## Notes
 
@@ -66,6 +72,14 @@ Run these notebooks in order, in the same Colab session (or upload the previous 
 4. Run the notebook from top to bottom. Descriptions for each section are embedded in the notebook.
 5. Save `myanimelist_selected.parquet`.
 
+### Feature selection for classification
+
+1. Run `notebooks/08_classification_feature_selection.ipynb` after `04_feature_selection.ipynb` (or upload `myanimelist_selected.parquet` to `/content/`). It takes about 6 minutes. Use a `myanimelist_selected.parquet` made from the current `03_preprocessing.ipynb`; an older file has a `data_split` text column, which is skipped with a message.
+2. It defines the input features and the target (`target_liked`), excludes the columns that leak the target, and splits the ratings 60/20/20 into training, validation and test sets, stratified by the target, with 5 stratified folds on the training set.
+3. Mutual information, Lasso (L1 logistic regression) and RFE are fit on training rows only, and the number of features for each is chosen with 5-fold stratified cross-validation. Reference models are then compared with and without feature selection on the validation set, and the chosen features are checked for how much each one matters (validation ROC AUC alone and when left out).
+4. Outputs: `/content/processed/classification_data.parquet` (features, `target_liked`, `split` and `cv_fold` per rating), `/content/processed/selected_features.csv` (scores from each method; the `chosen` column is the set to use for "with feature selection") and `/content/processed/feature_selection_results.csv`.
+5. Classifiers should load `classification_data.parquet`, train on `split == 'train'` (with `cv_fold` for 5-fold cross-validation), tune on `split == 'validation'` and report final scores on `split == 'test'`.
+
 ## Data Mining Methods
 
 ### Clustering input (shared by K-Means, DBSCAN and EM)
@@ -83,11 +97,58 @@ All clustering notebooks cluster **users**, not individual ratings, and use the 
 2. The tuned model is the one with the highest silhouette score and is the one to compare with K-Means and DBSCAN. The model with the lowest BIC is reported alongside it.
 3. Outputs: `/content/processed/user_clusters_em.parquet` (clusters and confidence per user for both models) and `/content/processed/em_tuning_results.csv` (baseline and full grid).
 
-### DBSCAN Clustering
+## DBSCAN Clustering
+
 1. Follow instructions from `Getting Started` to `Feature Selection`.
 2. Upload `notebooks/06_dbscan.ipynb` in the same Google Colab environment or upload `user_profiles.parquet` from `notebooks/05_user_profiles.ipynb` to `/content/`.
 3. Run the notebook from top to bottom. Descriptions for each section are embedded into the notebook.
 4. Save `user_clusters_dbscan.parquet` and `dbscan_tuning_results.csv` if needed.
+
+
+### K-Means Clustering
+
+1. If it's your first time running `06_.*.ipynb`, upload and run `05_user_profiles.ipynb` in Colab; it will output `user_profiles.parquet`, which will serve as the input for `06_.*.ipynb`. You may want to download a local copy of `user_profiles.parquet` for future use.
+2. Upload and run `06_kmeans_clustering.ipynb` in Colab; ensure you have run step 1 within the same colab session, or `user_profiles.parquet` has been uploaded from a previous run of `05_user_profiles.ipynb`.
+3. The tuned model is the one with the highest silhouette score and is the one to compare with EM clustering and DBSCAN. The baseline model (using sci-kit learn defaults) is reported alongside it.
+4. Outputs: 
+    - `/content/processed/user_clusters_kmeans.parquet`: one row per user with their cluster label according to tuned and baseline model, along with the distance to the centroid of the tuned model.
+    - `/content/processed/kmeans_cluster_profiles.csv`: results of tuned K-means clustering; includes users, mean_ratings, mean_liked_rate, share_of_users, mean_centroid_distance, top_genres_by_lift for each of the two clusters.
+    - `/content/processed/kmeans_tuning results.csv`: contains hyperparameter tuning results; includes n_clusters, clusters_used, inertia, silhouette, calinski_harabasz, davies_bouldin, n_iter,largest_cluster_share, smallest_cluster_size, fit_seconds for all K from 2 to 20.
+
+### Outlier detection: Local Outlier Factor (LOF)
+
+1. Run `notebooks/07_outliers_lof.ipynb` after `05_user_profiles.ipynb` (or upload `user_profiles.parquet` to `/content/`). It takes about 1 minute.
+2. LOF is fit on the same 89 standardized user features as the clustering notebooks. PCA is only used to plot the outliers.
+3. The tuned `n_neighbors` is the one whose outliers agree most with two reference detectors (lowest EM log-likelihood and Isolation Forest); ties go to the smallest value. `contamination` is set to 2% and checked against the spread of the LOF scores. The baseline uses scikit-learn's defaults.
+4. The outliers are kept: they are light users with niche tastes, hold 0.5% of the ratings, and removing them does not clearly improve the EM clustering.
+5. Outputs: `/content/processed/user_outliers_lof.parquet` (`username`, `lof_outlier`, `lof_score`) and `/content/processed/lof_tuning_results.csv` (baseline and `n_neighbors` grid).
+
+### Outlier Detection: One-Class Support Vector Machine
+1. If it's your first time running `07_ocsvm_outlier_detection.ipynb`, upload and run `05_user_profiles.ipynb` in Colab; it will output `user_profiles.parquet`, which will serve as the input for `07_ocsvm_outlier_detection.ipynb`. You may want to download a local copy of `user_profiles.parquet` for future use.
+2. Upload and run `07_ocsvm_outlier_detection.ipynb` in Colab; ensure you have run step 1 within the same colab session, or `user_profiles.parquet` has been uploaded from a previous run of `05_user_profiles.ipynb`.
+3. The tuned model is the one with that maximizes the margin (i.e., the difference between the greatest inlier score (<0) and least outlier score (>0), normalized using the standard deviation of all scores). The baseline model (using sci-kit learn defaults) is reported alongside it.
+4. Outputs: 
+    - `/content/processed/user_outliers_ocsvm.parquet`: one row per user with their predicted outlier labels and outlier score using baseline and tuned models.
+    - `/content/processed/ocsvm_tuning_results.csv`: a table containing results of the grid search (i.e., hyperparameter tuning results)
+    - `/content/processed/ocsvm_model_comparison.csv`: a table containing a comparison of the baseline vs tuned models.
+
+### Classification: Logistic Regression
+1. Run `notebooks/09_logistic_regression_classifier.ipynb` after `08_classification_feature_selection.ipynb` (or upload `classification_data.parquet` and `selected_features.csv` to `/content/`).
+2. See markdown cells in the notebook for more info on each step.
+3. Outputs: 
+    - `lr_tuning_results.csv`: tested hyperparameter configurations 
+    - `lr_validation_results.csv`: model performance comparison on validation set
+    - `lr_cv_summary.csv`: mean and standard deviation of evaluation metrics on 5-fold cross validation
+    - `lr_test_results.csv`: model performance comparison on test set
+
+### Classification: K-Nearest Neighbours (KNN)
+
+1. Run `notebooks/09_knn_classifier.ipynb` after `08_classification_feature_selection.ipynb` (or upload `classification_data.parquet` and `selected_features.csv` to `/content/`). It takes about 6 minutes on a 12-core machine and several times longer on Colab's free tier.
+2. It uses the shared splits and folds from notebook 08: all 281 candidate features (without feature selection) and the `chosen` features (with feature selection). The features are not standardized again, since notebook 03 already standardized the numeric columns.
+3. KNN stores every training row and compares each prediction with them, so models are fit on a fixed-seed 50,000-row training sample (and one model with the selected features on the full training set). The other classifiers train on all 438,003 training rows, so the full-training-set model is the fairest one to compare with them. The baseline uses scikit-learn's defaults.
+4. Tuning: grid search over `n_neighbors`, `weights` and `p` (Manhattan or Euclidean) with 5-fold cross-validation on the shared `cv_fold` values, scored by ROC AUC. `algorithm` and `leaf_size` are compared by fit and prediction time.
+5. The baseline and tuned models are scored once on the shared test set (accuracy, precision, recall, F1, ROC AUC, confusion matrix, ROC curve, fit and prediction time), and prediction time and memory are measured for growing training samples.
+6. Outputs: `/content/processed/knn_results.csv` (validation and test scores and times), `/content/processed/knn_tuning_results.csv` (grid with mean and standard deviation over folds), `/content/processed/knn_timing_results.csv` and `/content/processed/knn_test_predictions.parquet` (test probabilities per model, for comparing classifiers).
 
 ## PCA and t-SNE
 1. Run through a clustering method and save its output.
