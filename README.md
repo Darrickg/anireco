@@ -4,7 +4,7 @@ A data mining project to build and evaluate an anime recommender system using us
 
 **Goal:** Given a user's profile, recommend the **top *k* anime** that the user is most likely to enjoy.
 
-> **About this repo:** This is a copy of our group project for CMPT 455/459 (Data Mining) at Simon Fraser University, moved over from the SFU GitHub (`github.sfu.ca/ffa21/anireco`). The full commit history and branches came with it. Pull requests, reviews and issues stayed on the SFU server. Team: Darrick Gunawan ([@Darrickg](https://github.com/Darrickg)), Francis Ferrer ([@ApplesDaddy](https://github.com/ApplesDaddy)) and Lex Purdon ([@lex-purdon](https://github.com/lex-purdon)).
+> **About this repo:** This is a copy of our group project for a Data Mining class at Simon Fraser University, moved over from the private SFU GitHub. The full commit history and branches came with it, but pull requests, reviews and issues stayed on the SFU server. Team: Darrick Gunawan ([@Darrickg](https://github.com/Darrickg)), Francis Ferrer ([@ApplesDaddy](https://github.com/ApplesDaddy)) and Lex Purdon ([@lex-purdon](https://github.com/lex-purdon)).
 
 > **Data storage:** Raw Kaggle files and large processed datasets are **not committed to GitHub**. The `01_load_dataset_initial_revised.ipynb` notebook downloads the source dataset and can reproduce the processed data in Google Colab.
 
